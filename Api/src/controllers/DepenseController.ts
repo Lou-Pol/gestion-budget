@@ -30,7 +30,7 @@ export async function addExpense(req: Request, res: Response, next: NextFunction
 
     // RÈGLE MÉTIER
     if (montant <= 0) {
-      return res.status(400).json({ message: "Le montant doit être > 0" });
+      return res.status(400).json({ message: "Le montant doit être supérieur à 0" });
     }
 
     const created = await ExpenseService.addExpense(req.body);
@@ -46,7 +46,7 @@ export async function updateExpense(req: Request, res: Response, next: NextFunct
 
     // RÈGLE MÉTIER
     if (montant !== undefined && montant <= 0) {
-      return res.status(400).json({ message: "Le montant doit être > 0" });
+      return res.status(400).json({ message: "Le montant doit être supérieur à 0" });
     }
 
     const updated = await ExpenseService.updateExpense(Number(req.params.id), req.body);

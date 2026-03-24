@@ -5,7 +5,9 @@ import { getDepenseById, updateDepense } from "../api/depense";
 export default function DepenseDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+
   const [depense, setDepense] = useState<any>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -15,19 +17,37 @@ export default function DepenseDetailPage() {
   if (!depense) return <p>Chargement...</p>;
 
   async function handleSave() {
-    await updateDepense(depense.id, depense);
-    navigate("/");
+    try {
+      setErrorMessage(null); // reset
+      await updateDepense(depense.id, depense);
+      navigate("/");
+    } catch (error: any) {
+      const msg =
+        error.response?.data?.message ||
+        error.response?.data ||
+        "Une erreur est survenue lors de l’enregistrement";
+
+      setErrorMessage(msg);
+    }
   }
 
   return (
     <div className="detail-container">
       <h2>Détail de la dépense</h2>
 
+      {errorMessage && (
+        <div className="error-banner">
+          {errorMessage}
+        </div>
+      )}
+
       <div className="detail-card">
         <label>Libellé</label>
         <input
           value={depense.libelle}
-          onChange={(e) => setDepense({ ...depense, libelle: e.target.value })}
+          onChange={(e) =>
+            setDepense({ ...depense, libelle: e.target.value })
+          }
         />
 
         <label>Montant</label>
